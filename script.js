@@ -1,41 +1,49 @@
 
-const menu = document.querySelector("#menu");
-const menuButton = document.querySelector("#menuButton");
-const menuClose = document.querySelector("#menuClose");
-const toast = document.querySelector("#toast");
 
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
+document.addEventListener("DOMContentLoaded", function () {
+  const menu = document.getElementById("menu");
+  const menuButton = document.getElementById("menuButton");
+  const menuClose = document.getElementById("menuClose");
+  const toast = document.getElementById("toast");
 
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2500);
-}
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
 
-// Menu principal
-menuButton.addEventListener("click", () => {
-  menu.hidden = false;
-});
+    setTimeout(() => {
+      toast.classList.remove("show");
+    }, 2500);
+  }
 
-menuClose.addEventListener("click", () => {
-  menu.hidden = true;
-});
+  if (menu && menuButton && menuClose) {
+    menuButton.addEventListener("click", function () {
+      menu.hidden = false;
+    });
 
-// Paramètres
-document.querySelector("#settingsButton").addEventListener("click", () => {
-  showToast("Rubrique Paramètres : bientôt disponible.");
-});
+    menuClose.addEventListener("click", function () {
+      menu.hidden = true;
+    });
+  }
 
-// Historique
-document.querySelector("#historyButton").addEventListener("click", () => {
-  showToast("Rubrique Activité : bientôt disponible.");
-});
+  const settings = document.getElementById("settingsButton");
 
-// Navigation du menu
-document.querySelectorAll("#menu a").forEach(link => {
-  link.addEventListener("click", () => {
-    menu.hidden = true;
+  if (settings) {
+    settings.addEventListener("click", function () {
+      showToast("Paramètres sélectionnés.");
+    });
+  }
+
+  const history = document.getElementById("historyButton");
+
+  if (history) {
+    history.addEventListener("click", function () {
+      showToast("Historique sélectionné.");
+    });
+  }
+
+  document.querySelectorAll("#menu a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      menu.hidden = true;
+    });
   });
 });
